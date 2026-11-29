@@ -8,8 +8,10 @@ deliberately about talking, meeting and hanging out. It lives and dies with the 
 (see utils/geo.py): cleared when the session ends, never stored as history.
 """
 MOODS = [
-    {"key": "green", "label": "Open to mingle & join plans", "emoji": "🟢"},
-    {"key": "amber", "label": "Here with my crew, open to vibes", "emoji": "🟡"},
-    {"key": "red", "label": "Just chilling / low-key tonight", "emoji": "🔴"},
+    {"key": "chat",     "label": "Up for a chat",          "emoji": "💬"},
+    {"key": "friends",  "label": "Meeting new friends",    "emoji": "🤝"},
+    {"key": "dating",   "label": "Open to dating",         "emoji": "💛"},
+    {"key": "hangouts", "label": "Here for the hangouts",  "emoji": "🎯"},
+    {"key": "quiet",    "label": "Quiet, just browsing",   "emoji": "🌙"},
 ]
 MOOD_KEYS = {m["key"] for m in MOODS}

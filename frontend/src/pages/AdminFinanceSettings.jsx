@@ -94,6 +94,11 @@ export default function AdminFinanceSettings() {
               <option value="https://sandbox.sasapay.app">Sandbox</option>
               <option value="https://api.sasapay.app">Production</option>
             </select>
+            <p style={{ fontSize: 11, marginTop: 8, lineHeight: 1.6, color: 'var(--slate)' }}>
+              Sandbox and Production use <strong>different keys</strong>. Keys from SasaPay's test portal only work on Sandbox;
+              a mismatch shows up as <em>401 Unauthorized</em> / "rejected the saved credentials". Re-enter all three fields
+              if you change the environment.
+            </p>
           </div>
 
           <div style={{ marginBottom: 14 }}>

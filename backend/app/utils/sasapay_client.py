@@ -29,13 +29,31 @@ class SasaPayError(Exception):
     pass
 
 
-_token_cache = {"access_token": None, "expires_at": 0}
+# One cached token PER (environment, client id). It used to be a single global slot, so after an admin
+# saved new credentials — or flipped Sandbox <-> Production — the old environment's token kept being used
+# until it expired, and "Test connection" could report "Connected" for credentials that were wrong.
+_token_cache = {}
+
+
+def _env_label(base_url):
+    if "sandbox" in base_url:
+        return "Sandbox"
+    if "api.sasapay" in base_url:
+        return "Production"
+    return base_url
+
+
+def _post(url, **kwargs):
+    """requests.post, but a network failure becomes a SasaPayError the routes already handle
+    (they only catch SasaPayError — anything else surfaced as a raw 500)."""
+    try:
+        return requests.post(url, **kwargs)
+    except requests.RequestException as e:
+        current_app.logger.warning("SasaPay unreachable (%s): %s", url, e)
+        raise SasaPayError("Couldn't reach SasaPay — check your connection and try again in a moment.")
 
 
 def get_access_token():
-    if _token_cache["access_token"] and _token_cache["expires_at"] > time.time():
-        return _token_cache["access_token"]
-
     cfg = get_sasapay_config()
     if not cfg["client_id"] or not cfg["client_secret"]:
         raise SasaPayError(
@@ -43,19 +61,41 @@ def get_access_token():
             "or via SASAPAY_CLIENT_ID/SASAPAY_CLIENT_SECRET in .env."
         )
 
-    res = requests.get(
-        f"{cfg['base_url']}/api/v1/auth/token/",
-        params={"grant_type": "client_credentials"},
-        auth=(cfg["client_id"], cfg["client_secret"]),
-        timeout=15,
-    )
-    res.raise_for_status()
-    data = res.json()
+    key = (cfg["base_url"], cfg["client_id"])
+    cached = _token_cache.get(key)
+    if cached and cached["expires_at"] > time.time():
+        return cached["access_token"]
 
-    _token_cache["access_token"] = data["access_token"]
+    try:
+        res = requests.get(
+            f"{cfg['base_url']}/api/v1/auth/token/",
+            params={"grant_type": "client_credentials"},
+            auth=(cfg["client_id"], cfg["client_secret"]),
+            timeout=15,
+        )
+    except requests.RequestException as e:
+        current_app.logger.warning("SasaPay sign-in unreachable: %s", e)
+        raise SasaPayError("Couldn't reach SasaPay to sign in — check your connection and try again in a moment.")
+
+    if res.status_code in (401, 403):
+        env = _env_label(cfg["base_url"])
+        current_app.logger.warning("SasaPay rejected credentials (HTTP %s) on %s", res.status_code, env)
+        raise SasaPayError(
+            f"SasaPay rejected the saved credentials (HTTP {res.status_code}) on {env}. Sandbox and Production use "
+            f"different keys, so check the Environment matches the keys you entered, then re-save them in "
+            f"Admin → Finance → Settings."
+        )
+    if not res.ok:
+        raise SasaPayError(f"SasaPay sign-in failed: HTTP {res.status_code} {res.text[:200]}")
+    try:
+        data = res.json()
+        token = data["access_token"]
+    except (ValueError, KeyError):
+        raise SasaPayError("SasaPay sign-in returned an unexpected reply — check your credentials and environment.")
+
     # SasaPay returns expires_in seconds; refresh a bit early to be safe.
-    _token_cache["expires_at"] = time.time() + int(data.get("expires_in", 3600)) - 60
-    return _token_cache["access_token"]
+    _token_cache[key] = {"access_token": token, "expires_at": time.time() + int(data.get("expires_in", 3600)) - 60}
+    return token
 
 
 def _headers():
@@ -72,7 +112,7 @@ def request_collection(*, phone_number, amount, network_code, account_reference,
     Returns SasaPay's response dict, including CheckoutRequestID to track this attempt.
     """
     cfg = get_sasapay_config()
-    res = requests.post(
+    res = _post(
         f"{cfg['base_url']}/api/v1/payments/request-payment/",
         headers=_headers(),
         json={
@@ -105,7 +145,7 @@ def request_collection(*, phone_number, amount, network_code, account_reference,
 def process_wallet_otp(*, checkout_request_id, verification_code):
     """Only needed when network_code was '0' (SasaPay wallet) — completes the OTP step."""
     cfg = get_sasapay_config()
-    res = requests.post(
+    res = _post(
         f"{cfg['base_url']}/api/v1/payments/process-payment/",
         headers=_headers(),
         json={
@@ -123,7 +163,7 @@ def process_wallet_otp(*, checkout_request_id, verification_code):
 def send_payout(*, phone_number, amount, reference, reason, callback_url):
     """B2C — used for host withdrawals. Funds are debited from the merchant's Utility Account."""
     cfg = get_sasapay_config()
-    res = requests.post(
+    res = _post(
         f"{cfg['base_url']}/api/v1/payments/b2c/",
         headers=_headers(),
         json={

@@ -5,7 +5,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="409885e4-c662-4081-af47-9ef823627330" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/backend/.env.example" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/.gitignore" beforeDir="false" />
@@ -19,6 +18,7 @@
       <change beforePath="$PROJECT_DIR$/backend/app/routes/messages.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/routes/messages.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/app/routes/nearby.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/routes/nearby.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/app/utils/geo.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/utils/geo.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/utils/sasapay_client.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/utils/sasapay_client.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/backend/.env.example" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/backend/app/__init__.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/backend/app/config.py" beforeDir="false" />
@@ -187,7 +187,6 @@
       <change beforePath="$PROJECT_DIR$/backend/uploads/status_media/df08613a-ffbf-448b-bf98-61c3a133bf5f/89886dee-01e4-4aad-8aae-ce7c4fb08993.jpg" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/uploads/status_media/eb1c0aba-79a6-4df1-9788-50c724424f47/7c470ed7-2279-49f2-b357-0c54267bf002.png" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/uploads/status_media/eea2af5a-d565-4ea6-b49f-ea30b8e7dc7d/437b38b7-2d73-4d4c-8479-361bbdd5afaf.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -195,10 +194,10 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="10728" />
+    <option name="cachedIndexableFilesCount" value="10744" />
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/backend" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
@@ -216,20 +215,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.config.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.config.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "master",
+    "junie.onboarding.icon.badge.shown": "true",
+    "to.speed.mode.migration.done": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Intel\PycharmProjects\juana" />
